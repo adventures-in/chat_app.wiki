@@ -1,0 +1,59 @@
+
+## How might we structure the firestore data for chats?
+
+See [Notes on Notation](https://github.com/adventuresin/chat_app/wiki/Notes-on-Notation) if the database notation is new to you.
+
+After reviewing [Choose a data structure  |  Firebase](https://firebase.google.com/docs/firestore/manage-data/structure-data) we tentatively come up with the following: 
+
+Some limitations of the Firestore are: 
+- collections can only contain documents, no raw values and no other collections 
+
+## Everything below here has been copied from an old issue and needs to be updated and cleaned up 
+
+So we have gone down the path of using the following structure:
+
+`conversations/{conversationId}/messages/{messageId}` 
+
+where
+- each `conversation` document has members `participant1` and `participant2`
+- the `participant` members are used to restrict access to the messages collection 
+
+The security rules allow any user to create (but not edit or delete) a conversation doc and only the participants (listed in the doc) can read it (2) 
+- for now we decided to just have 2 members of the doc, participant1 and participant2 and worry about allowing group chats later on 
+
+Currently the logic on the client is: a user taps a 'friend' and uses the conversationsMap to retrieve the conversationId and passes that to the Chat Page (which then retrieves the conversation).  If there is no conversationId in the user's conversationsMap, the the Chat Page creates a conversation doc. 
+
+When the conversation doc is created, a cloud function triggers and creates entries in the relevant user documents, ie: the `/users/{userId}` document 
+- the user document has a member `conversationsMap` that maps 'friends' to conversations (used in the conversations page to get the relevant conversation id for a given 'friend') 
+- this also uses the assumption that conversations are 1:1 
+- this allows a user to use a 'friend' userId to uniquely identify a conversation 
+
+A weakness of this approach is the potential to create orphaned conversation docs where the client creates another conversation doc in between the first doc being created and the cloud function saving the entries to the user docs.  I don't think this is too much of a concern though, unless I'm missing something.  I changed the ConversationsPage to observe the db and react to changes so the updated conversationsMap will become the local data.  We should also update the conversationsMap locally to avoid the client creating new docs when one already exists but conversationsMap hasn't been updated in firestore by the cloud function. 
+
+## Some Other Options (not necessarily good ones) 
+- create all possible conversation docs when a new user signs in / use a hash so that conversation ids can be generated from the participant ids 
+- choose a different structure  
+  - just a top level messages collection that contains all messages 
+    - not as bad as it might initially seem due to the firestore property that query time depends on the number of docs returned not the collection size 
+    - there are other issues though like needing to deal with composite indexes and more complex security rules 
+
+## Still working on 
+- we currently loop through all users to get your own user data (so we have the conversationsMap) 
+  - this was a quick workaround so we didn't have to worry about the logic of retrieving your own user data and dealing with the potential of that data not existing yet (like when you first sign in) 
+  - I think this makes sense as a separate issue 
+- removing the assumption of conversations only having 2 participants 
+  - change participants to a list - use 'in' (1) 
+  - change conversationsMap to a conversations list (I will make a separate issue as this makes the current setup where the ConversationsPage lists users rather than conversations difficult) 
+  - or (better I think) change to a subcollection of conversation-items where each document contains the conversationId and all the things needed to show a Conversation Tile in the Conversations Page 
+- solve orphans issue 
+  - update local data with conversationId 
+    - use some state management to update state from the Chat Page? 
+    - change the logic to create the conversation doc in the Conversations Page if doesn't exist and set the local data before navigating? 
+  - add a check to the cloud function to avoid orphaning a doc 
+    - the other user in the conversation could create a new conversation doc, orphaning the old one (seems unlikely and not disastrous, we can always run a cron job or something to detect and remove orphans, also we may well change to a list of conversations rather than a map which won't overwrite map entries) 
+    - avoid creating new conversation docs in the cloud function by doing a query for any existing docs with the same participants 
+  - consider making the conversationId a hash of the participant userIds (doc ids can be [up to 1500 bytes](https://firebase.google.com/docs/firestore/quotas#limits))
+
+
+1. [The Firebase Blog: Better Arrays in Cloud Firestore!](https://firebase.googleblog.com/2018/08/better-arrays-in-cloud-firestore.html)
+2. [Data validation > Use existing data in Firebase Security Rules | Firebase](https://firebase.google.com/docs/rules/data-validation#use_existing_data_in) 
