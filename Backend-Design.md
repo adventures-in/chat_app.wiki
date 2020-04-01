@@ -8,7 +8,7 @@ After reviewing [Choose a data structure  |  Firebase](https://firebase.google
 Some limitations of the Firestore are: 
 - collections can only contain documents, no raw values and no other collections 
 
-## Everything below here has been copied from an old issue and needs to be updated and cleaned up 
+# Everything below here has been copied from an old issue and needs to be updated and cleaned up 
 
 So we have gone down the path of using the following structure:
 
