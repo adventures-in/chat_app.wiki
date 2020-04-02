@@ -1,3 +1,4 @@
+[Database – Firebase console](https://console.firebase.google.com/u/0/project/adventures-in/database/firestore/data~2Fconversations)
 
 ## How might we structure the firestore data for chats?
 
@@ -24,6 +25,7 @@ and
 
 The security rules allow any user to create (but not edit or delete) a conversation doc and only the participants (listed in the doc) can read it (2) 
 - [ ] TODO: check that this is still the setup and update the wiki if needed 
+- see [chat_app/firestore.rules](https://github.com/adventuresin/chat_app/blob/master/firestore.rules)
 
 The sequence on the client is: a user taps the '+' FAB and
 - navigates to...? 
