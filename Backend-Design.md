@@ -8,20 +8,29 @@ After reviewing [Choose a data structure  |  Firebase](https://firebase.google
 Some limitations of the Firestore are: 
 - collections can only contain documents, no raw values and no other collections 
 
-# Everything below here has been copied from an old issue and needs to be updated and cleaned up 
-
 So we have gone down the path of using the following structure:
 
 `conversations/{conversationId}/messages/{messageId}` 
 
 where
-- each `conversation` document has members `participant1` and `participant2`
-- the `participant` members are used to restrict access to the messages collection 
+- each `conversation` document has members: 
+  - createdBy: String 
+  - createdOn: TimeStamp 
+  - displayNames: List<String>
+  - photoURLs: List<String>
+  - uids: List<String>
+and
+- the `uids` are used to restrict access to the messages collection 
 
 The security rules allow any user to create (but not edit or delete) a conversation doc and only the participants (listed in the doc) can read it (2) 
-- for now we decided to just have 2 members of the doc, participant1 and participant2 and worry about allowing group chats later on 
+- [ ] TODO: check that this is still the setup and update the wiki if needed 
 
-Currently the logic on the client is: a user taps a 'friend' and uses the conversationsMap to retrieve the conversationId and passes that to the Chat Page (which then retrieves the conversation).  If there is no conversationId in the user's conversationsMap, the the Chat Page creates a conversation doc. 
+The sequence on the client is: a user taps the '+' FAB and
+- navigates to...? 
+- ... 
+- ...to the Chat Page (which then retrieves the conversation?) 
+
+# Everything below here has been copied from an old issue and needs to be updated and cleaned up 
 
 When the conversation doc is created, a cloud function triggers and creates entries in the relevant user documents, ie: the `/users/{userId}` document 
 - the user document has a member `conversationsMap` that maps 'friends' to conversations (used in the conversations page to get the relevant conversation id for a given 'friend') 
