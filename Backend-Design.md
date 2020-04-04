@@ -2,12 +2,9 @@
 
 ## How might we structure the firestore data for chats?
 
-See [Notes on Notation](https://github.com/adventuresin/chat_app/wiki/Notes-on-Notation) if the database notation is new to you.
+See [Notes on Notation]() if the database notation is new to you.
 
 After reviewing [Choose a data structure  |  Firebase](https://firebase.google.com/docs/firestore/manage-data/structure-data) we tentatively come up with the following: 
-
-Some limitations of the Firestore are: 
-- collections can only contain documents, no raw values and no other collections 
 
 So we have gone down the path of using the following structure:
 
@@ -65,6 +62,20 @@ A weakness of this approach is the potential to create orphaned conversation doc
     - avoid creating new conversation docs in the cloud function by doing a query for any existing docs with the same participants 
   - consider making the conversationId a hash of the participant userIds (doc ids can be [up to 1500 bytes](https://firebase.google.com/docs/firestore/quotas#limits))
 
+## Notes on notation  
+
+As an example, we currently we have a collection called `users` and each user has a document in that collection that stores their displayName, email, etc. 
+
+The name of the document is their Firebase User Id.  
+
+The notation we are using comes from the Firebase documentation, where referring to a user's document is done with: `/users/{userId}`.  
+
+## Constraints & Limitations 
+
+Some limitations of the Firestore are: 
+- collections can only contain documents, no raw values and no other collections 
+
+## References 
 
 1. [The Firebase Blog: Better Arrays in Cloud Firestore!](https://firebase.googleblog.com/2018/08/better-arrays-in-cloud-firestore.html)
 2. [Data validation > Use existing data in Firebase Security Rules | Firebase](https://firebase.google.com/docs/rules/data-validation#use_existing_data_in) 
