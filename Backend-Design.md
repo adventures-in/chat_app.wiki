@@ -29,12 +29,21 @@ The sequence on the client is: a user taps the '+' FAB and
 - ... 
 - ...to the Chat Page (which then retrieves the conversation?) 
 
+## Firebase Cloud Function 
+
+See [functions/index.js](https://github.com/adventuresin/chat_app/blob/master/functions/index.js)
+
+When a conversation doc is created, a cloud function triggers and adds a conversation-item doc to the user's collection, ie: 'users/{userId}/conversation-items'
+
+A conversation-item doc has the data needed to display info about the conversation in a user's conversations page (eg. display names and photo urls) and the conversation id in order to retrieve the actual conversation as required. The members are: 
+- conversationId: String 
+- displayNames: List of Strings 
+- photoURLs: List of Strings 
+- uids: List of Strings 
+
 # Everything below here has been copied from an old issue and needs to be updated and cleaned up 
 
-When the conversation doc is created, a cloud function triggers and creates entries in the relevant user documents, ie: the `/users/{userId}` document 
-- the user document has a member `conversationsMap` that maps 'friends' to conversations (used in the conversations page to get the relevant conversation id for a given 'friend') 
-- this also uses the assumption that conversations are 1:1 
-- this allows a user to use a 'friend' userId to uniquely identify a conversation 
+## Weaknesses of the current approach 
 
 A weakness of this approach is the potential to create orphaned conversation docs where the client creates another conversation doc in between the first doc being created and the cloud function saving the entries to the user docs.  I don't think this is too much of a concern though, unless I'm missing something.  I changed the ConversationsPage to observe the db and react to changes so the updated conversationsMap will become the local data.  We should also update the conversationsMap locally to avoid the client creating new docs when one already exists but conversationsMap hasn't been updated in firestore by the cloud function. 
 
