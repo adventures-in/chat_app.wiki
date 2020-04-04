@@ -2,7 +2,7 @@
 
 ## How might we structure the firestore data for chats?
 
-See [Notes on Notation]() if the database notation is new to you.
+See [Notes on Notation](#notes-on-notation) if the database notation is new to you.
 
 After reviewing [Choose a data structure  |  Firebase](https://firebase.google.com/docs/firestore/manage-data/structure-data) we tentatively come up with the following: 
 
