@@ -20,6 +20,9 @@ where
 and
 - the `uids` are used to restrict access to the messages collection 
 
+- each `message` doc has members: 
+
+
 The security rules allow any user to create (but not edit or delete) a conversation doc and only the participants (listed in the doc) can read it (2) 
 - [ ] TODO: check that this is still the setup and update the wiki if needed 
 - see [chat_app/firestore.rules](https://github.com/adventuresin/chat_app/blob/master/firestore.rules)
