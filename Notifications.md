@@ -30,12 +30,10 @@ Summary
 
 # Issues 
 
-Was getting this exception, tried the fix described, of not setting a background message handler on iOS
-[No implementation found for method FcmDartService · Issue #1249 · FirebaseExtended/flutterfire](https://github.com/FirebaseExtended/flutterfire/issues/1249)
-
 Was getting this exception
 ```sh
 E/MethodChannel#plugins.flutter.io/firebase_messaging(21240): java.lang.ClassCastException: io.flutter.app.FlutterPluginRegistry cannot be cast to io.flutter.embedding.engine.FlutterEngine
 ```
 so created a separate FirebaseCloudMessagingPluginRegistrant object as described in [this comment](https://github.com/FirebaseExtended/flutterfire/issues/2223#issuecomment-603858526) 
 - that fixed the problem 
+- seems to be due to converting the Application.java to kotlin 
