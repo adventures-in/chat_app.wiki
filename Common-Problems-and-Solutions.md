@@ -26,6 +26,8 @@ This can be due to the provisioning profile selected in the "General tab", not c
 We can edit a Provisioning Profile to include a particular Certificate: 
 [Certificates, Identifiers & Profiles - Apple Developer](https://developer.apple.com/account/resources/profiles/list)
 
+Some info on signing identities: [ios - Xcode - code signing identity automatic? - Stack Overflow](https://stackoverflow.com/questions/24235218/xcode-code-signing-identity-automatic)
+
 - I think this might be specific to my local setup (Nick) due to having two apps that use Distribution certs with the same name 
 - for now I am just selecting the correct Development Certificate for the Development Provisioning Profile, the Distribution Certificate for the AppStore Provisioning Profile is not working but I think that is due to the issue described above (2 certs with the same name) 
 - if this is a problem for anyone else we can try some things like: 
