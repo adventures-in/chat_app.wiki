@@ -3,6 +3,12 @@
 
 # Dev Environment 
 
+## Cocoapods 
+
+### Slow iOS Builds 
+
+[[cloud_firestore] Xcode build extremely slow · Issue #349 · FirebaseExtended/flutterfire](https://github.com/FirebaseExtended/flutterfire/issues/349)
+
 ## Installing Fastlane 
 
 ### Mac 
