@@ -10,22 +10,25 @@ So we have gone down the path of using the following structure:
 
 `conversations/{conversationId}/messages/{messageId}` 
 
-where
-- each `conversation` document has members: 
-  - createdBy: String 
-  - createdOn: TimeStamp 
-  - displayNames: List<String>
-  - photoURLs: List<String>
-  - uids: List<String>
+where each `conversation` document has members: 
+- createdBy: String 
+- createdOn: TimeStamp 
+- displayNames: List<String>
+- photoURLs: List<String>
+- uids: List<String>
+
 and
 - the `uids` are used to restrict access to the messages collection 
 
-- each `message` doc has members: 
-
-
-The security rules allow any user to create (but not edit or delete) a conversation doc and only the participants (listed in the doc) can read it (2) 
-- [ ] TODO: check that this is still the setup and update the wiki if needed 
+The security rules allow any signed in user to create (but not edit or delete) a conversation doc and only the participants (stored in the doc as `uids`) can read it (2) 
 - see [chat_app/firestore.rules](https://github.com/adventuresin/chat_app/blob/master/firestore.rules)
+
+- each `message` doc has members:
+  - authorId: String
+  - text: String
+  - timestamp: TimeStamp
+
+- [ ] TODO: get screenshots for the steps below (could use XD): 
 
 The sequence on the client is: a user taps the '+' FAB and
 - navigates to...? 
@@ -44,18 +47,13 @@ A conversation-item doc has the data needed to display info about the conversati
 - photoURLs: List of Strings 
 - uids: List of Strings 
 
+# Other Options (not necessarily good ones) 
+## choose a different structure 
+- just a top level messages collection that contains all messages 
+  - not as bad as it might initially seem due to the firestore property that query time depends on the number of docs returned not the collection size 
+  - there are other issues though like needing to deal with composite indexes and more complex security rules 
+
 # Everything below here has been copied from an old issue and needs to be updated and cleaned up 
-
-## Weaknesses of the current approach 
-
-A weakness of this approach is the potential to create orphaned conversation docs where the client creates another conversation doc in between the first doc being created and the cloud function saving the entries to the user docs.  I don't think this is too much of a concern though, unless I'm missing something.  I changed the ConversationsPage to observe the db and react to changes so the updated conversationsMap will become the local data.  We should also update the conversationsMap locally to avoid the client creating new docs when one already exists but conversationsMap hasn't been updated in firestore by the cloud function. 
-
-## Some Other Options (not necessarily good ones) 
-- create all possible conversation docs when a new user signs in / use a hash so that conversation ids can be generated from the participant ids 
-- choose a different structure  
-  - just a top level messages collection that contains all messages 
-    - not as bad as it might initially seem due to the firestore property that query time depends on the number of docs returned not the collection size 
-    - there are other issues though like needing to deal with composite indexes and more complex security rules 
 
 ## Still working on 
 - we currently loop through all users to get your own user data (so we have the conversationsMap) 
