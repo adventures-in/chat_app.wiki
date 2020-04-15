@@ -24,10 +24,6 @@ Summary
 - if not already done, create an ios firebase project and add `GoogleService-Info.plist` 
 - in XCode add Capabilities for `Push Notifications` and `Background Modes`, and enable `Background fetch` and `Remote notifications` under `Background Modes`
 - follow steps in "[Upload your APNs certificate](https://firebase.google.com/docs/cloud-messaging/ios/client#upload_your_apns_certificate)"
-- don't bother with: 
-> After that, add the following lines to the (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions method in the AppDelegate.m/AppDelegate.swift of your iOS project.
-
-as the line was already added in the previous step ([Upload your APNs certificate](https://firebase.google.com/docs/cloud-messaging/ios/client#upload_your_apns_certificate))
 
 ### Flutter configuration 
 
