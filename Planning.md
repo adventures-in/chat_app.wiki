@@ -1,4 +1,4 @@
-# Discussions 
+# Notes from Discussions
 
 ### Wed 18 Apr  - Nick, Andrea 
 
