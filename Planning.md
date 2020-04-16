@@ -5,6 +5,9 @@
   - it is an extremely ambitious goal given we're a small group that doesn't meet very often
   - being an ambitious goal and unlikely to be realised quickly doesn't mean it's not a good goal, eg. a long term goal helps clarify our short term goals 
 
+# Design Inspiration
+
+- [bubble | Flutter Package](https://pub.dev/packages/bubble) 
 
 # Features to Discuss
 
