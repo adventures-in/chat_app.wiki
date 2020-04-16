@@ -1,3 +1,5 @@
+# Discussions 
+
 ### Wed 18 Apr  - Nick, Andrea 
 
 - discussed a goal for the chat app to become the software that we use to collaborate and discuss our projects 
