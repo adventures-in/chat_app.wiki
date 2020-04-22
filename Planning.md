@@ -15,6 +15,7 @@ Recently we've discussed wanting to have business logic outside of the widget tr
 
 Some useful resources if we go with BLoC pattern: 
 - [Didier Boelens: BLoC pattern - Practical Use Cases - YouTube](https://www.youtube.com/watch?v=17sn04WMfYo)
+- [Amr Yousef: Implementing Clean Architecture in Flutter using BLoC - YouTube](https://www.youtube.com/watch?v=OaP2zedthLk) 
 
 # Design Inspiration
 
