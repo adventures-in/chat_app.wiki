@@ -7,6 +7,15 @@
   - it is an extremely ambitious goal given we're a small group that doesn't meet very often
   - being an ambitious goal and unlikely to be realised quickly doesn't mean it's not a good goal, eg. a long term goal helps clarify our short term goals 
 
+# Architecture 
+
+We have had several discussions that weren't captured at the time. We agreed on using the provider package for making state accessible throughout the widget tree.  
+
+Recently we've discussed wanting to have business logic outside of the widget tree and how to do that.  I (Nick) am a fan of redux but the common criticisms of being too rigid and requiring excessive boiler plate are not unreasonable imo.  The bloc package is arguably closer to redux than the BLoC pattern, but BLoC pattern + provider may work for us.  So far only Andrea and I have discussed this so this is just an attempt to capture the discussions to date. 
+
+Some useful resources if we go with BLoC pattern: 
+- [Didier Boelens: BLoC pattern - Practical Use Cases - YouTube](https://www.youtube.com/watch?v=17sn04WMfYo)
+
 # Design Inspiration
 
 - [bubble | Flutter Package](https://pub.dev/packages/bubble) 
