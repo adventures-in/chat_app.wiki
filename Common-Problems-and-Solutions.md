@@ -1,5 +1,10 @@
+# Git
 
+## iOS
 
+Sometimes commits are fighting over Podfile.lock checksums.
+
+[Why does my team's Podfile.lock Podspec checksums change? - Artsy Engineering](https://artsy.github.io/blog/2016/05/03/podspec-checksums/)
 
 # Dev Environment 
 
