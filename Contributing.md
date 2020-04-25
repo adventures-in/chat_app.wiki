@@ -12,4 +12,9 @@
    3. merge your PR and delete the branch 
 
 ## Reviewing a PR
+
 - when you approve, leave the PR author to merge 
+
+## Code Reviews 
+
+- [Code Review Etiquette - Coding in Simple English - Medium](https://medium.com/coding-in-simple-english/beginners-guide-to-code-review-etiquette-d5ec3888af2b) 
