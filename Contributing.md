@@ -17,4 +17,4 @@
 
 ## Code Reviews 
 
-- [Code Review Etiquette - Coding in Simple English - Medium](https://medium.com/coding-in-simple-english/beginners-guide-to-code-review-etiquette-d5ec3888af2b) 
+- [Code Review Etiquette - Medium](https://medium.com/coding-in-simple-english/beginners-guide-to-code-review-etiquette-d5ec3888af2b) 
