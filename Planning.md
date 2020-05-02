@@ -1,5 +1,19 @@
 # Notes from Discussions
 
+### Sat 2 May  - Nick, Andrea, David 
+
+- architecture: further discussion on provider + bloc 
+  - everyone is reasonably happy with this architecture for now 
+  - we will discuss more as we go
+- chat bubbles: could be cool, lots to work on in the meantime 
+- what do we want the chat to do? 
+  - before discussing the architecture of the app, we should have some answers 
+- how should we record this? (eg. system requirements) 
+- how do we take people for the ride? 
+  - wiki 
+  - design thinking -> elevator pitch etc. 
+
+
 ### Wed 18 Apr  - Nick, Andrea 
 
 - discussed a goal for the chat app to become the software that we use to collaborate and discuss our projects 
