@@ -1,3 +1,10 @@
+# Items to discuss 
+
+- what is the purpose of the chat app? 
+  - just for learning? 
+  - for our communication while we continue to work on this and other projects? 
+- how shall we communicate the purpose and progress and everything else to other people who may be interested? 
+
 # Notes from Discussions
 
 ### Sat 2 May  - Nick, Andrea, David 
@@ -8,8 +15,7 @@
 - chat bubbles: could be cool, lots to work on in the meantime 
 - what do we want the chat to do? 
   - before discussing the architecture of the app, we should have some answers 
-- how should we record this? (eg. system requirements) 
-- how do we take people for the ride? 
+- how should we record this stuff? (eg. software requirements, project purpose), how do we take people on the ride? 
   - wiki 
   - design thinking -> elevator pitch etc. 
 
