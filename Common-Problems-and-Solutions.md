@@ -14,6 +14,12 @@ Sometimes commits are fighting over Podfile.lock checksums.
 
 [[cloud_firestore] Xcode build extremely slow · Issue #349 · FirebaseExtended/flutterfire](https://github.com/FirebaseExtended/flutterfire/issues/349)
 
+### ios
+
+``` sh
+cd ios/; rm -rf ~/Library/Caches/CocoaPods Pods ~/Library/Developer/Xcode/DerivedData/*; gem install cocoapods --user-install; pod deintegrate; pod setup; pod install;
+```
+
 ## Installing Fastlane 
 
 ### Mac 
@@ -54,4 +60,16 @@ You can go to the relevant repo/bucket and delete the mentioned Certificate then
 - more info: 
   - [How to Renew Cert for Fastlane Match | @samwize](https://samwize.com/2019/05/02/how-to-renew-cert-for-fastlane-match/) 
   - [What should I do with fastlane match after certificate revoked?](https://stackoverflow.com/a/37520536/1992736) 
-  - [Provisioning profile 'xxxxxxx' is not available on the Developer Portal · Issue #4621 · fastlane/fastlane](https://github.com/fastlane/fastlane/issues/4621) 
+  - [Provisioning profile 'xxxxxxx' is not available on the Developer Portal · Issue #4621 · fastlane/fastlane](https://github.com/fastlane/fastlane/issues/4621)
+
+
+### Build Resolution
+
+On occasion Flutter iOS will not build. Most cases the following should be enough.
+
+```sh
+pod install;
+flutter clean;
+```
+
+The following is known as the nuclear build resolution and was used fix the build from scratch removing cache. It has worked on occasion earlier though hasn't been required for a while.
