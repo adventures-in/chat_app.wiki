@@ -16,10 +16,6 @@ Sometimes commits are fighting over Podfile.lock checksums.
 
 ### ios
 
-``` sh
-cd ios/; rm -rf ~/Library/Caches/CocoaPods Pods ~/Library/Developer/Xcode/DerivedData/*; gem install cocoapods --user-install; pod deintegrate; pod setup; pod install;
-```
-
 ## Installing Fastlane 
 
 ### Mac 
@@ -73,3 +69,7 @@ flutter clean;
 ```
 
 The following is known as the nuclear build resolution and was used fix the build from scratch removing cache. It has worked on occasion earlier though hasn't been required for a while.
+
+``` sh
+cd ios/; rm -rf ~/Library/Caches/CocoaPods Pods ~/Library/Developer/Xcode/DerivedData/*; gem install cocoapods --user-install; pod deintegrate; pod setup; pod install;
+```
