@@ -20,3 +20,11 @@
 ## Code Reviews 
 
 - [Code Review Etiquette - Medium](https://medium.com/coding-in-simple-english/beginners-guide-to-code-review-etiquette-d5ec3888af2b) 
+
+## A Workflow for VSCode 
+
+Go to [Issues · Adventures-In/chat_app](https://github.com/Adventures-In/chat_app/issues)
+
+
+https://code.visualstudio.com/assets/blogs/2020/05/06/work-on-issue.gif
+
