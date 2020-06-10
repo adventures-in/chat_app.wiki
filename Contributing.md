@@ -26,5 +26,5 @@
 Go to [Issues · Adventures-In/chat_app](https://github.com/Adventures-In/chat_app/issues)
 
 
-https://code.visualstudio.com/assets/blogs/2020/05/06/work-on-issue.gif
+![VSCode Github GIF](https://code.visualstudio.com/assets/blogs/2020/05/06/work-on-issue.gif)
 
