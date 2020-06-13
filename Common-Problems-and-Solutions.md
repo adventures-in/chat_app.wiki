@@ -73,3 +73,22 @@ The following is known as the nuclear build resolution and was used fix the buil
 ``` sh
 cd ios/; rm -rf ~/Library/Caches/CocoaPods Pods ~/Library/Developer/Xcode/DerivedData/*; gem install cocoapods --user-install; pod deintegrate; pod setup; pod install;
 ```
+
+## Misc Tips
+
+Restart vs code after `flutter upgrade`.
+
+The following will change versions to the latest and greatest regardless for whats is currently in the lock file.
+
+```sh
+pod update
+```
+
+You can be on `stable` channel or `dev` based on your appietite.
+
+```sh
+flutter channel dev
+flutter upgrade
+```
+
+Close and Reopen VS Code after a upgrade to avoid issues
