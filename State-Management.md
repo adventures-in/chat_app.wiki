@@ -20,7 +20,7 @@ Most articles/discussions have a local/global or ephemeral/app level state separ
 2. services (global) 
 3. widget (local) 
 
-Currently we use the DatabaseService to have state streamed directly from the remote state into local state (although we also use a ViewModel and Provider to have a semi-local/semi-global state. 
+Currently we use the DatabaseService to have state streamed directly from the remote state into local state.
 
 ## Nick's Proposal 
 
@@ -30,8 +30,6 @@ Currently we use the DatabaseService to have state streamed directly from the re
 ### Use cases for global state 
 
 #### Leave a conversation 
-
-EDIT: actually this works just fine with our remote -> semi-local/semi-global state 
 
 Description 
 - user dismisses a conversation tiles to leave a conversation 
