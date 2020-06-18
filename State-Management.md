@@ -1,8 +1,8 @@
-# Nick's Proposal
+# Selecting a Solution 
 
 ## Terms 
 
-There are lot of terms used, sometimes interchangeably, sometimes incorrectly.  
+There are various terms used, sometimes interchangeably. 
 
 Some examples are: 
 - ephemeral and app: 
@@ -20,9 +20,18 @@ Most articles/discussions have a local/global or ephemeral/app level state separ
 2. services (global) 
 3. widget (local) 
 
-### Use cases 
+Currently we use the DatabaseService to have state streamed directly from the remote state into local state (although we also use a ViewModel and Provider to have a semi-local/semi-global state. 
+
+## Nick's Proposal 
+
+- let's keep a global state in the database service and allow widgets to get a viewmodel from the service 
+- we then have remote -> global -> local which would seem to make more sense 
+
+### Use cases for global state 
 
 #### Leave a conversation 
+
+EDIT: actually this works just fine with our remote -> semi-local/semi-global state 
 
 Description 
 - user dismisses a conversation tiles to leave a conversation 
