@@ -11,6 +11,7 @@ Some examples are:
   - [Let me help you to understand and choose a state management solution for your app](https://medium.com/flutter-community/let-me-help-you-to-understand-and-choose-a-state-management-solution-for-your-app-9ffeac834ee3)
   - [Flutter State Management Guide](https://fireship.io/lessons/flutter-state-management-guide/)
 
+# Nick's proposal 
 
 ## 3 levels
 
@@ -22,15 +23,15 @@ Most articles/discussions have a local/global or ephemeral/app level state separ
 
 Currently we have services stream directly from the remote state into a combination of ephemeral (widget state) and inherited (viewmodel) state .
 
-## Nick's Proposal 
+## Single source of truth 
 
 - let's keep state in the database service and allow widgets to get a stream from the service 
 - we then have control of the inherited state via the service 
 - this effectively just moves the viewmodels inside the service, creating more of a singe source of truth 
 
-### Use cases that have more complex interactions with state 
+# Use cases that have more complex interactions with state 
 
-#### Leave a conversation 
+## Leave a conversation 
 
 Description 
 - user dismisses a conversation tiles to leave a conversation 
@@ -38,10 +39,8 @@ Description
 - cloud function triggers on db entry and updates conversation summary 
 - firestore update -> service receives update from stream -> provider updates widget 
 
-#### Issue 
+## Issue 
 - exception is thrown because widget has been dismissed but is still in widget tree due to state not being updated yet 
-
-#### 
 
 # Notes from Planning Page 
 
