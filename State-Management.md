@@ -2,7 +2,7 @@
 
 ## Terms 
 
-There are various terms used, sometimes interchangeably. 
+There are various terms used for the different 'kinds' of state, sometimes interchangeably. 
 
 Some examples are: 
 - ephemeral and app: 
@@ -14,20 +14,21 @@ Some examples are:
 
 ## 3 levels
 
-Most articles/discussions have a local/global or ephemeral/app level state separation - I propose we also keep in mind the 'remote' state so we would have: 
+Most articles/discussions have a local/global or ephemeral/app level state separation - I propose we use the term 'inherited state' for app/global state and also keep in mind the 'remote' state (eg. firestore) so we would have: 
 
-1. firestore/storage (remote) 
-2. services (global) 
-3. widget (local) 
+1. remote (in our case firestore/storage)
+2. inherited (in our case the services that are made accessible via Providers)
+3. ephemeral (the state inside the widgets)
 
-Currently we use the DatabaseService to have state streamed directly from the remote state into local state.
+Currently we have services stream directly from the remote state into a combination of ephemeral (widget state) and inherited (viewmodel) state .
 
 ## Nick's Proposal 
 
-- let's keep a global state in the database service and allow widgets to get a viewmodel from the service 
-- we then have remote -> global -> local which would seem to make more sense 
+- let's keep state in the database service and allow widgets to get a stream from the service 
+- we then have control of the inherited state via the service 
+- this effectively just moves the viewmodels inside the service, creating more of a singe source of truth 
 
-### Use cases for global state 
+### Use cases that have more complex interactions with state 
 
 #### Leave a conversation 
 
