@@ -15,6 +15,7 @@
 
 ## Reviewing a PR
 
+- please suggest changes in the form of a request rather than a command 
 - when you approve, leave the PR author to merge 
 
 ## Code Reviews 
