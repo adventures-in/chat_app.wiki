@@ -1,17 +1,17 @@
 
 ## General Notes 
-- everyone is a collaborator on the project so can create branches and push to any branch (except dev & master) 
+- currently PRs should be on to `test`, with the `build` & `deploy` branches used via a GitHub app
+- everyone is a collaborator on the project so can create branches and push to any branch (except `test`, `build` & `deploy`) 
 - we are using the [Gitflow Workflow](https://www.atlassian.com/git/tutorials/comparing-workflows/gitflow-workflow)
 
 ## Steps for contributing
-1. select or create an issue and assign yourself 
-2. create a branch with a relevant name, push your changes to the branch until you're ready to merge
-3. create a PR onto `dev`, add 'fixes/closes #<issue_num>', and request reviewers 
-4. check back after a while to see that the CI has run and passed 
-5. when a reviewer approves a PR
-   1. merge `dev` into your branch and resolve any conflicts
-   2. test manually that merged code works as expected 
-   3. merge your PR and delete the branch 
+1. Select or create an issue and assign yourself.
+2. Branch off `test` with a relevant name, push your changes to the branch until you're ready to merge.
+3. Create a PR onto `test` and (if not already present) add `fixes #<issue_num>` to the PR comment
+4. Request some reviewers (an active contributor is probably best but anyone in the project is fine)
+4. When a reviewer approves your PR
+   1. Update your branch if needed, using the Update button in GitHub or merging `test` into your branch and resolving any conflicts then pushing it up.
+   3. Merge your PR and delete the branch. 
 
 ## Reviewing a PR
 
