@@ -3,8 +3,10 @@
 ## iOS
 
 Sometimes commits are fighting over Podfile.lock checksums.
+- [Why does my team's Podfile.lock Podspec checksums change? - Artsy Engineering](https://artsy.github.io/blog/2016/05/03/podspec-checksums/)
 
-[Why does my team's Podfile.lock Podspec checksums change? - Artsy Engineering](https://artsy.github.io/blog/2016/05/03/podspec-checksums/)
+Apple Sign In throws error on simulators 
+- [ErrorCode=-7034 "Sign in with App… | Apple Developer Forums](https://developer.apple.com/forums/thread/656932?page=2)
 
 # Dev Environment 
 
