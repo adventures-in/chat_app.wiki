@@ -1,3 +1,13 @@
+# Integration Tests 
+
+## Running the emulators 
+
+```sh
+firebase emulators:start --import=test/data
+```
+
+
+
 # Official Documentation
 
 ## Flutter 
