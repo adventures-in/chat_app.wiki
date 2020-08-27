@@ -1,4 +1,4 @@
-The web version is at: https://adventures-in.web.app 
+The web version is at: https://adventures-in-chat.web.app 
 
 Currently we have a separate entry point (`main_web.dart`) that is identical to `main.dart` (ie. just runs the ChatApp widget). 
 
