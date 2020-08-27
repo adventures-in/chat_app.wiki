@@ -6,4 +6,24 @@ The app is under the [Enspyr](https://play.google.com/apps/publish/?account=6095
 
 # App Store 
 
+# Cloud Functions 
 
+## Build 
+
+```sh
+cd functions
+npm run build
+```
+
+Depending on your current setup, some steps may fail but the error messages should hopefully indicate what needs to done. 
+
+An example sequence with some extra required commands is (starting from the project directory): 
+```sh
+cd functions/
+npm run build
+npm install typescript -g
+npm run build
+firebase login
+npm --version
+cd ..
+```
