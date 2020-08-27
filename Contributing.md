@@ -8,21 +8,18 @@
 1. Select or create an issue and assign yourself.
 2. Branch off `test` with a relevant name, push your changes to the branch until you're ready to merge.
 3. Create a PR onto `test` and (if not already present) add `fixes #<issue_num>` to the PR comment
-4. Request some reviewers (an active contributor is probably best but anyone in the project is fine)
-4. When a reviewer approves your PR
+4. Request a review 
+5. When a reviewer approves your PR
    1. Update your branch if needed, using the Update button in GitHub or merging `test` into your branch and resolving any conflicts then pushing it up.
-   3. Merge your PR and delete the branch. 
+   2. Merge your PR and delete the branch. 
 
 ## Reviewing a PR
 
 - please suggest changes in the form of a request rather than a command 
+  - also please be nice, see [Code Review Etiquette - Medium](https://medium.com/coding-in-simple-english/beginners-guide-to-code-review-etiquette-d5ec3888af2b) 
 - when you approve, leave the PR author to merge 
 
-## Code Reviews 
-
-- [Code Review Etiquette - Medium](https://medium.com/coding-in-simple-english/beginners-guide-to-code-review-etiquette-d5ec3888af2b) 
-
-## A Workflow for VSCode 
+## A Contributing Workflow for VSCode 
 
 1. Go to the [Issues](https://github.com/Adventures-In/chat_app/issues) page and click on an issue you want to work on:
 
