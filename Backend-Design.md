@@ -1,4 +1,4 @@
-[Database – Firebase console](https://console.firebase.google.com/u/0/project/adventures-in/database/firestore/data~2Fconversations)
+[Database – Firebase console](https://console.firebase.google.com/u/0/project/adventures-in-chat/database/firestore/data~2Fconversations)
 - see [Notes on Notation](#notes-on-notation) if the database notation below is new to you
 
 ## Structuring the firestore data for chats 
